@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Lab · Multi-AI Compare</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="lab" data-mode="image">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">AI</span>
+        <span>Multi-AI Compare</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="/">Обзор</a>
+        <a href="/text.html">Тексты</a>
+        <a class="active" href="/images.html">Изображения</a>
+      </nav>
+    </header>
+
+    <main class="lab-shell image-lab">
+      <aside class="composer-panel">
+        <p class="eyebrow">Image Lab</p>
+        <h1>Сравнение image-моделей</h1>
+        <p class="panel-lead">Prompt уходит в несколько генераторов изображений, а результат собирается в визуальную галерею.</p>
+
+        <div class="field-head">
+          <label for="prompt">Image prompt</label>
+          <span class="counter" id="promptCounter">0 / 1200</span>
+        </div>
+        <textarea id="prompt" maxlength="1200" placeholder="Premium beauty ad shot, matte lipstick collection, clean studio lighting, luxury cosmetics campaign, soft pink, graphite black and warm gold accents."></textarea>
+
+        <div class="preset-row">
+          <button class="preset" type="button" data-preset="beauty">Beauty</button>
+          <button class="preset" type="button" data-preset="product">Product</button>
+          <button class="preset" type="button" data-preset="studio">Studio</button>
+        </div>
+
+        <section class="provider-picker">
+          <div class="section-head">
+            <h2>Генераторы</h2>
+            <span id="providerCount">0 online</span>
+          </div>
+          <div class="provider-list" id="providers"></div>
+        </section>
+
+        <button class="run-button" id="runBtn">Сгенерировать изображения</button>
+        <div class="status" id="status">Загружаю image-провайдеры...</div>
+      </aside>
+
+      <section class="workspace">
+        <div class="workspace-head">
+          <div>
+            <p class="eyebrow">Creation feed</p>
+            <h2>Галерея результатов</h2>
+          </div>
+          <div class="pill" id="resultSummary">Пока пусто</div>
+        </div>
+        <div class="cards image-results" id="results"></div>
+      </section>
+    </main>
+
+    <script src="/lab.js" defer></script>
+  </body>
+</html>

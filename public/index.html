@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-AI Compare</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="home">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">AI</span>
+        <span>Multi-AI Compare</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a class="active" href="/">Обзор</a>
+        <a href="/text.html">Тексты</a>
+        <a href="/images.html">Изображения</a>
+      </nav>
+    </header>
+
+    <main class="home-shell">
+      <section class="hero-panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Creative AI command center</p>
+          <h1>Сравнивай нейросети без хаоса в браузере</h1>
+          <p class="hero-lead">Отдельные рабочие зоны для рекламных текстов и image generation. Один локальный прототип, несколько провайдеров, быстрый side-by-side результат.</p>
+          <div class="hero-actions">
+            <a class="primary-link" href="/text.html">Открыть Text Lab</a>
+            <a class="secondary-link" href="/images.html">Открыть Image Lab</a>
+          </div>
+        </div>
+        <div class="showcase" aria-hidden="true">
+          <div class="showcase-card large"></div>
+          <div class="showcase-card warm"></div>
+          <div class="showcase-card cool"></div>
+          <div class="showcase-card text-card">
+            <span>Ad copy</span>
+            <strong>4 variants ready</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="overview-grid">
+        <a class="mode-card text-mode" href="/text.html">
+          <span class="mode-kicker">Text Lab</span>
+          <h2>Рекламные тексты</h2>
+          <p>Выбери несколько LLM-провайдеров и сравни варианты заголовков, описаний, постов и офферов.</p>
+          <span class="mode-meta" id="textProvidersMeta">Загружаю...</span>
+        </a>
+
+        <a class="mode-card image-mode" href="/images.html">
+          <span class="mode-kicker">Image Lab</span>
+          <h2>Генерация изображений</h2>
+          <p>Сравни разные image-модели в сетке: быстро видно, какой визуальный стиль лучше подходит кампании.</p>
+          <span class="mode-meta" id="imageProvidersMeta">Загружаю...</span>
+        </a>
+      </section>
+
+      <section class="provider-overview">
+        <div>
+          <p class="eyebrow">Provider status</p>
+          <h2>Подключённые API</h2>
+        </div>
+        <div class="provider-status-grid" id="providerStatus"></div>
+      </section>
+    </main>
+
+    <script src="/home.js" defer></script>
+  </body>
+</html>

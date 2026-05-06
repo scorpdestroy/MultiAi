@@ -1,0 +1,16 @@
+services:
+  multiai:
+    build: .
+    container_name: multiai
+    restart: unless-stopped
+    env_file:
+      - .env
+    expose:
+      - "3000"
+    networks:
+      - itworks_web
+
+networks:
+  itworks_web:
+    external: true
+    name: it-works-website_web

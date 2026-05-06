@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Text Lab · Multi-AI Compare</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="lab" data-mode="text">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">AI</span>
+        <span>Multi-AI Compare</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="/">Обзор</a>
+        <a class="active" href="/text.html">Тексты</a>
+        <a href="/images.html">Изображения</a>
+      </nav>
+    </header>
+
+    <main class="lab-shell text-lab">
+      <aside class="composer-panel">
+        <p class="eyebrow">Text Lab</p>
+        <h1>Сравнение рекламных текстов</h1>
+        <p class="panel-lead">Один prompt отправляется сразу в выбранные текстовые модели. Результаты появляются рядом, как в хорошем AI playground.</p>
+
+        <div class="field-head">
+          <label for="prompt">Prompt</label>
+          <span class="counter" id="promptCounter">0 / 8000</span>
+        </div>
+        <textarea id="prompt" maxlength="8000" placeholder="Напиши 5 коротких рекламных заголовков для премиальной линейки матовых помад. Тон: уверенный, современный, без клише."></textarea>
+
+        <div class="preset-row">
+          <button class="preset" type="button" data-preset="headline">Headlines</button>
+          <button class="preset" type="button" data-preset="social">Social</button>
+          <button class="preset" type="button" data-preset="offer">Offer</button>
+        </div>
+
+        <section class="provider-picker">
+          <div class="section-head">
+            <h2>Модели</h2>
+            <span id="providerCount">0 online</span>
+          </div>
+          <div class="provider-list" id="providers"></div>
+        </section>
+
+        <button class="run-button" id="runBtn">Сгенерировать тексты</button>
+        <div class="status" id="status">Загружаю текстовые провайдеры...</div>
+      </aside>
+
+      <section class="workspace">
+        <div class="workspace-head">
+          <div>
+            <p class="eyebrow">Result feed</p>
+            <h2>Варианты текста</h2>
+          </div>
+          <div class="pill" id="resultSummary">Пока пусто</div>
+        </div>
+        <div class="cards text-results" id="results"></div>
+      </section>
+    </main>
+
+    <script src="/lab.js" defer></script>
+  </body>
+</html>
