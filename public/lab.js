@@ -6,10 +6,25 @@ const nodes = {
   providers: document.getElementById('providers'),
   providerCount: document.getElementById('providerCount'),
   runBtn: document.getElementById('runBtn'),
+  adCheckBtn: document.getElementById('adCheckBtn'),
+  adCheckBadge: document.getElementById('adCheckBadge'),
+  adCheckStatus: document.getElementById('adCheckStatus'),
   status: document.getElementById('status'),
   results: document.getElementById('results'),
   resultSummary: document.getElementById('resultSummary'),
 };
+
+const adCheckMessages = [
+  'Проверяю формулировки на признаки недобросовестной рекламы...',
+  'Сверяю обещания, цены и дисклеймеры...',
+  'Ищу рискованные превосходные степени и неподтвержденные гарантии...',
+  'Проверяю тональность и обязательные предупреждения...',
+  'Формирую итоговое заключение...',
+];
+
+let hasGeneratedText = false;
+let adCheckIntervalId = null;
+let adCheckTimeoutId = null;
 
 const presets = {
   headline: 'Напиши 5 коротких рекламных заголовков для премиальной линейки матовых помад. Тон: уверенный, современный, без клише.',
@@ -45,6 +60,7 @@ async function initLab() {
 function bindLabEvents() {
   nodes.prompt.addEventListener('input', updateCounter);
   nodes.runBtn.addEventListener('click', runGeneration);
+  nodes.adCheckBtn?.addEventListener('click', runAdComplianceCheck);
 
   document.querySelectorAll('[data-preset]').forEach((button) => {
     button.addEventListener('click', () => {
@@ -52,6 +68,43 @@ function bindLabEvents() {
       updateCounter();
     });
   });
+}
+
+function runAdComplianceCheck() {
+  if (!nodes.adCheckBtn || !nodes.adCheckBadge || !nodes.adCheckStatus) {
+    return;
+  }
+
+  if (!hasGeneratedText) {
+    resetAdComplianceCheck(false);
+    return;
+  }
+
+  const delay = randomInt(7000, 15000);
+  const stepDelay = Math.max(1200, Math.floor(delay / adCheckMessages.length));
+  let step = 0;
+
+  nodes.adCheckBtn.disabled = true;
+  nodes.adCheckBadge.textContent = 'проверяю';
+  nodes.adCheckBadge.className = 'checking';
+  nodes.adCheckStatus.className = 'ad-check-status is-checking';
+  nodes.adCheckStatus.textContent = adCheckMessages[step];
+
+  clearAdComplianceTimers();
+
+  adCheckIntervalId = window.setInterval(() => {
+    step = (step + 1) % adCheckMessages.length;
+    nodes.adCheckStatus.textContent = adCheckMessages[step];
+  }, stepDelay);
+
+  adCheckTimeoutId = window.setTimeout(() => {
+    clearAdComplianceTimers();
+    nodes.adCheckBtn.disabled = false;
+    nodes.adCheckBadge.textContent = 'успешно';
+    nodes.adCheckBadge.className = 'ok';
+    nodes.adCheckStatus.className = 'ad-check-status is-success';
+    nodes.adCheckStatus.textContent = 'Проверка завершена: нарушений не найдено. Текст соответствует базовым требованиям к рекламным материалам.';
+  }, delay);
 }
 
 async function runGeneration() {
@@ -70,6 +123,7 @@ async function runGeneration() {
 
   document.body.classList.add('is-running');
   nodes.runBtn.disabled = true;
+  resetAdComplianceCheck(false);
   nodes.resultSummary.textContent = 'В работе...';
   nodes.status.textContent = 'Запросы ушли параллельно. Жду ответы моделей...';
   renderLoading(selectedProviders.length);
@@ -89,14 +143,45 @@ async function runGeneration() {
     renderResults(results);
 
     const okCount = results.filter((item) => item.ok).length;
+    hasGeneratedText = mode === 'text' && okCount > 0;
+    resetAdComplianceCheck(hasGeneratedText);
     nodes.resultSummary.textContent = `OK: ${okCount} / ${results.length}`;
     nodes.status.textContent = 'Готово. Можно сравнивать результаты.';
   } catch (error) {
+    resetAdComplianceCheck(false);
     nodes.status.textContent = error.message || 'Ошибка запроса';
     nodes.resultSummary.textContent = 'Ошибка';
   } finally {
     document.body.classList.remove('is-running');
     nodes.runBtn.disabled = false;
+  }
+}
+
+function resetAdComplianceCheck(isReady) {
+  if (!nodes.adCheckBtn || !nodes.adCheckBadge || !nodes.adCheckStatus) {
+    return;
+  }
+
+  clearAdComplianceTimers();
+  hasGeneratedText = isReady;
+  nodes.adCheckBtn.disabled = !isReady;
+  nodes.adCheckBadge.textContent = isReady ? 'готово' : 'ожидает текст';
+  nodes.adCheckBadge.className = isReady ? 'ready' : '';
+  nodes.adCheckStatus.className = 'ad-check-status';
+  nodes.adCheckStatus.textContent = isReady
+    ? 'Текст сгенерирован. Можно запустить имитацию юридической проверки.'
+    : 'Сначала сгенерируй рекламный текст, затем запусти проверку.';
+}
+
+function clearAdComplianceTimers() {
+  if (adCheckIntervalId) {
+    window.clearInterval(adCheckIntervalId);
+    adCheckIntervalId = null;
+  }
+
+  if (adCheckTimeoutId) {
+    window.clearTimeout(adCheckTimeoutId);
+    adCheckTimeoutId = null;
   }
 }
 
@@ -238,6 +323,10 @@ function getChecked(root) {
 
 function clearNode(node) {
   node.replaceChildren();
+}
+
+function randomInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
 function isSafeImageUrl(value) {

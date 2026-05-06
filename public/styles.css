@@ -493,6 +493,99 @@ textarea:focus {
   text-transform: uppercase;
 }
 
+.ad-checker {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.ad-checker .section-head span {
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  padding: 5px 8px;
+  text-transform: uppercase;
+}
+
+.ad-checker .section-head span.checking {
+  color: var(--blue);
+}
+
+.ad-checker .section-head span.ready,
+.ad-checker .section-head span.ok {
+  color: var(--mint);
+}
+
+.ad-check-button {
+  min-height: 46px;
+  border: 1px solid rgba(110, 231, 183, 0.35);
+  border-radius: 8px;
+  cursor: pointer;
+  background: linear-gradient(135deg, rgba(110, 231, 183, 0.17), rgba(114, 213, 255, 0.12));
+  color: var(--text);
+  font-weight: 900;
+}
+
+.ad-check-button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.ad-check-status {
+  position: relative;
+  overflow: hidden;
+  min-height: 58px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(0,0,0,0.22);
+  color: var(--muted);
+  padding: 12px 12px 12px 42px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.ad-check-status::before {
+  position: absolute;
+  left: 13px;
+  top: 15px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.18);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  content: "";
+  opacity: 0.75;
+}
+
+.ad-check-status.is-checking::before {
+  animation: spin 900ms linear infinite;
+}
+
+.ad-check-status.is-checking::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(114, 213, 255, 0.12), transparent);
+  animation: sweep 1.4s linear infinite;
+}
+
+.ad-check-status.is-success {
+  border-color: rgba(110, 231, 183, 0.42);
+  background: rgba(110, 231, 183, 0.08);
+  color: #d7ffe9;
+}
+
+.ad-check-status.is-success::before {
+  display: grid;
+  place-items: center;
+  border: none;
+  color: var(--mint);
+  content: "✓";
+  font-size: 18px;
+  font-weight: 950;
+  opacity: 1;
+}
+
 .provider-links {
   grid-column: 2 / 4;
   display: flex;
@@ -673,6 +766,10 @@ body.is-running .run-button::after {
 
 @keyframes sweep {
   to { transform: translateX(120%); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 @keyframes rise {

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Text Lab · Multi-AI Compare</title>
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body data-page="lab" data-mode="text">
     <header class="topbar">
@@ -46,6 +46,16 @@
         </section>
 
         <button class="run-button" id="runBtn">Сгенерировать тексты</button>
+        <section class="ad-checker" id="adChecker">
+          <div class="section-head">
+            <h2>Проверка рекламы</h2>
+            <span id="adCheckBadge">ожидает текст</span>
+          </div>
+          <button class="ad-check-button" id="adCheckBtn" type="button" disabled>Проверить по законам о рекламе</button>
+          <div class="ad-check-status" id="adCheckStatus" aria-live="polite">
+            Сначала сгенерируй рекламный текст, затем запусти проверку.
+          </div>
+        </section>
         <div class="status" id="status">Загружаю текстовые провайдеры...</div>
       </aside>
 
@@ -61,6 +71,6 @@
       </section>
     </main>
 
-    <script src="/lab.js" defer></script>
+    <script src="lab.js" defer></script>
   </body>
 </html>
